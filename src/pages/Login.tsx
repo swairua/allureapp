@@ -14,8 +14,8 @@ export default function Login() {
 
   useSEO({
     title: 'Login',
-    description: 'Sign in to your account to access the business management system. Secure login for invoices, products, and company data.',
-    keywords: 'login, sign in, business management, secure login, company account',
+    description: 'Sign in to your Allure Organics account to manage raw materials, production, inventory, invoices and customers.',
+    keywords: 'Allure Organics login, sign in, inventory management, production, invoicing',
     type: 'website',
   });
 

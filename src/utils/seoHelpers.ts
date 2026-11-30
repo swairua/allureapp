@@ -16,14 +16,14 @@ export interface SEOMetadata {
 
 // Default site config - used as fallback if company config is not available
 const DEFAULT_SITE_CONFIG = {
-  siteName: 'Your Company',
-  url: '',
-  logo: '/allure-logo.png',
-  description: '',
-  email: '',
-  phone: '',
-  address: '',
-  currency: '',
+  siteName: 'Allure Organics',
+  url: 'https://allureorganics.co.ke',
+  logo: 'https://allureorganics.co.ke/uploads/images/logos/allurelogo.png',
+  description: 'Allure Organics is a Kenyan food manufacturer of premium organic sauces, honey, vinegar and condiments. Nature’s Flavor, Pure and Powerful.',
+  email: 'info@allureorganics.co.ke',
+  phone: '+254 720 559476',
+  address: 'P.O. Box 0000-00000, Nairobi, Kenya',
+  currency: 'KES',
   sameAs: [] as string[],
 };
 
@@ -206,7 +206,7 @@ export const generateCollectionSchema = (products: Array<{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Product Collection',
-    description: 'Collection of medical products and equipment',
+    description: 'Collection of organic sauces, honey, vinegar and condiments from Allure Organics',
     url: config.url ? `${config.url}/products` : '/products',
     mainEntity: products.map((product) => ({
       '@type': 'Product',
@@ -237,7 +237,7 @@ export const generateContactPageSchema = (companyConfig?: CompanyConfig | null) 
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: `Contact ${config.siteName}`,
-    description: `Get in touch with ${config.siteName} for inquiries and support regarding medical supplies and hospital equipment.`,
+    description: `Get in touch with ${config.siteName} for product enquiries, wholesale orders and support.`,
     url: config.url ? `${config.url}/contact` : '/contact',
     contactPoint: {
       '@type': 'ContactPoint',
@@ -279,6 +279,7 @@ export const updateMetaTags = (metadata: SEOMetadata, companyConfig?: CompanyCon
   updateOrCreateMetaTag('name', 'keywords', metadata.keywords || '');
 
   // Open Graph
+  updateOrCreateMetaTag('property', 'og:site_name', config.siteName);
   updateOrCreateMetaTag('property', 'og:title', `${metadata.title}`);
   updateOrCreateMetaTag('property', 'og:description', metadata.description);
   updateOrCreateMetaTag('property', 'og:url', metadata.url || config.url || window.location.href);
