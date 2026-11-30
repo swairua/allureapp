@@ -62,6 +62,24 @@ export const sidebarPermissionMap: SidebarPermissionMap = {
     description: 'View and manage remittance advice'
   },
 
+  // Processing / manufacturing section - visible to all authenticated users
+  'Processing': {
+    childrenCanShowParent: true,
+    description: 'Raw material and production management'
+  },
+  'Raw Materials': {
+    requiredPermissions: [],
+    description: 'Record purchases of unprocessed inputs'
+  },
+  'Production': {
+    requiredPermissions: [],
+    description: 'Create and track processing batches'
+  },
+  'Finished Goods': {
+    requiredPermissions: [],
+    description: 'Processed and packaged stock'
+  },
+
   // Inventory Section (FIXED: renamed parent to avoid duplicate)
   'Inventory': {
     childrenCanShowParent: true,
@@ -120,8 +138,8 @@ export const sidebarPermissionMap: SidebarPermissionMap = {
     description: 'View and manage local purchase orders'
   },
   'Suppliers': {
-    requiredPermissions: ['view_supplier', 'create_supplier', 'edit_supplier'],
-    description: 'View and manage suppliers'
+    requiredPermissions: [],
+    description: 'View and manage suppliers (available to all authenticated users)'
   },
 
   // Reports Section

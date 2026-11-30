@@ -18,7 +18,7 @@ export interface SEOMetadata {
 const DEFAULT_SITE_CONFIG = {
   siteName: 'Your Company',
   url: '',
-  logo: '/fallback-logo.svg',
+  logo: '/allure-logo.png',
   description: '',
   email: '',
   phone: '',

@@ -39,7 +39,7 @@ export function BiolegendLogo({
     xl: "text-lg leading-tight md:text-xl"
   };
 
-  const fallbackLogoUrl = '/fallback-logo.svg';
+  const fallbackLogoUrl = '/allure-logo.png';
   const logoSrc = propLogoUrl || currentCompany?.logo_url || publicCompany.logo_url || fallbackLogoUrl;
   const companyName = propCompanyName || currentCompany?.name || publicCompany.name || 'Your Company';
 

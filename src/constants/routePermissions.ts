@@ -23,6 +23,20 @@ export const routePermissionMap: RoutePermissionMap = {
     description: 'Main dashboard'
   },
 
+  // Allure Organics processing routes - accessible to all authenticated users
+  '/app/raw-materials': {
+    requiredPermissions: [],
+    description: 'Raw material purchases and stock'
+  },
+  '/app/production': {
+    requiredPermissions: [],
+    description: 'Production batches'
+  },
+  '/app/finished-goods': {
+    requiredPermissions: [],
+    description: 'Processed and packaged stock'
+  },
+
   // Sales Routes
   '/app/quotations': {
     requiredPermissions: ['view_quotation'],
@@ -120,7 +134,7 @@ export const routePermissionMap: RoutePermissionMap = {
   },
 
   '/app/suppliers': {
-    requiredPermissions: ['view_supplier', 'create_supplier', 'edit_supplier'],
+    requiredPermissions: [],
     description: 'Suppliers management'
   },
 

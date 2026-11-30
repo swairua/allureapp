@@ -27,9 +27,9 @@ $JWT_SECRET = 'Sirgeorge.123';
 
 // Database Configuration
 $db_host = 'localhost';
-$db_user = 'fweafrmr_med';
+$db_user = 'wayrusc1_allure';
 $db_pass = 'Sirgeorge.12';
-$db_name = 'fweafrmr_med';
+$db_name = 'wayrusc1_allure';
 
 // Uploads Configuration
 $UPLOADS_DIR = '/home/fweafrmr/public_html/uploads';

@@ -172,23 +172,23 @@ export default function CompanySettings() {
   }, [companiesLoading, companiesError, currentCompany, taxSettings, taxSettingsLoading, taxSettingsError]);
 
   useEffect(() => {
-    // Prefer the clean local company config (Haemonetics branding + admin
+    // Prefer the clean local company config (Allure Organics branding + admin
     // overrides); the raw `accounts` row has dirty prefixed values
-    // (e.g. "Email: sales@heal.co.ke", "WEBSITE: https://...") that break
+    // (e.g. "Email: info@allureorganics.co.ke", "WEBSITE: https://...") that break
     // form validation and make the Save button appear to do nothing.
     // Fall back to the real account row for fields not covered by the config,
     // preserving any user edits made to non-branding fields (pdf footer etc.).
     setCompanyData(prev => ({
       ...prev,
-      name: companyConfig.name || currentCompany?.name || 'Haemonetics East Africa Limited',
+      name: companyConfig.name || currentCompany?.name || 'Allure Organics',
       email: companyConfig.email || currentCompany?.email || '',
-      phone: companyConfig.phone || currentCompany?.phone || '+254 207 863 782',
-      address: companyConfig.address || currentCompany?.address || 'Naivasha Road, Kamrose Plaza, 1st Flr, Rm 14',
+      phone: companyConfig.phone || currentCompany?.phone || '+254 720 559476',
+      address: companyConfig.address || currentCompany?.address || 'P.O. Box 0000-00000, Nairobi, Kenya',
       city: companyConfig.city || currentCompany?.city || 'Nairobi',
       country: companyConfig.country || currentCompany?.country || 'Kenya',
       currency: companyConfig.currency || currentCompany?.currency || 'KES',
-      logo_url: companyConfig.logo_url || currentCompany?.logo_url || '',
-      primary_color: companyConfig.primary_color || currentCompany?.primary_color || '#0d9488',
+      logo_url: companyConfig.logo_url || currentCompany?.logo_url || '/allure-logo.png',
+      primary_color: companyConfig.primary_color || currentCompany?.primary_color || '#0B7A3B',
       website: companyConfig.website || currentCompany?.website || '',
       registration_number: currentCompany?.registration_number || prev.registration_number,
       tax_number: currentCompany?.tax_number || prev.tax_number,

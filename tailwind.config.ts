@@ -35,12 +35,21 @@ export default {
 					foreground: 'hsl(var(--secondary-foreground))',
 					hover: 'hsl(var(--secondary-hover))'
 				},
-				// Brand palette - taken from the Diag Solutions logo (teal #00eedd)
+				// Brand palette - Allure Organics logo (green / red / yellow)
+				allure: {
+					DEFAULT: '#0B7A3B',
+					light: '#D7EFE0',
+					dark: '#075E2D',
+					mid: '#15803D',
+					red: '#C8102E',
+					yellow: '#F4C300',
+				},
+				// Legacy class name kept for the remaining public-page styles
 				maroon: {
-					DEFAULT: '#00eedd',
-					light: '#c8f9f5',
-					dark: '#14b8ac',
-					foreground: '#0033aa',
+					DEFAULT: '#0B7A3B',
+					light: '#D7EFE0',
+					dark: '#075E2D',
+					foreground: '#0F172A',
 				},
 				// Grey/neutral palette
 				neutral: {

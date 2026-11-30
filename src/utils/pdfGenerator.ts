@@ -96,7 +96,7 @@ interface CompanyDetails {
 // Default company details (fallback) - logo will be determined dynamically
 const DEFAULT_COMPANY: CompanyDetails = {
   name: 'Your Company',
-  logo_url: '/fallback-logo.svg',
+  logo_url: '/allure-logo.png',
   primary_color: '#6B7280',
 };
 

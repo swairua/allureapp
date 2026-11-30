@@ -20,16 +20,16 @@ interface CompanyConfigContextType {
 
 const defaultConfig: CompanyConfig = {
   id: 'default',
-  name: 'Diag Solutions Ltd',
-  email: 'sales@heal.co.ke',
-  phone: '+254 207 863 782',
-  address: 'Naivasha Road, Kamrose Plaza, 1st Flr, Rm 14',
+  name: 'Allure Organics',
+  email: 'info@allureorganics.co.ke',
+  phone: '+254 720 559476',
+  address: 'P.O. Box 0000-00000, Nairobi, Kenya',
   city: 'Nairobi',
   country: 'Kenya',
   currency: 'KES',
-  logo_url: '/fallback-logo.svg',
-  primary_color: '#0d9488',
-  description: 'Haemonetics East Africa Limited supplies laboratory reagents, instrumentation and diagnostic equipment to hospitals, universities, research and industrial clients across East Africa.',
+  logo_url: '/allure-logo.png',
+  primary_color: '#0B7A3B',
+  description: 'Allure Organics is a Kenyan food manufacturer of premium organic sauces, honey, vinegar and condiments. Nature’s Flavor, Pure and Powerful.',
 };
 
 const CompanyConfigContext = createContext<CompanyConfigContextType | undefined>(undefined);

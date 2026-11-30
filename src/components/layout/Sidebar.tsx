@@ -26,7 +26,8 @@ import {
   Image as ImageIcon,
   LogOut,
   QrCode,
-  Globe2
+  Globe2,
+  Factory
 } from 'lucide-react';
 import { BiolegendLogo } from '@/components/ui/biolegend-logo';
 import { useAuth } from '@/contexts/AuthContext';
@@ -71,6 +72,16 @@ const sidebarItems: SidebarItem[] = [
     ]
   },
   {
+    title: 'Processing',
+    icon: Factory,
+    children: [
+      { title: 'Raw Materials', icon: Package, href: '/app/raw-materials' },
+      { title: 'Suppliers', icon: Building2, href: '/app/suppliers' },
+      { title: 'Production', icon: Factory, href: '/app/production' },
+      { title: 'Finished Goods', icon: Package, href: '/app/finished-goods' }
+    ]
+  },
+  {
     title: 'Inventory',
     icon: Package,
     children: [
@@ -104,8 +115,7 @@ const sidebarItems: SidebarItem[] = [
     title: 'Purchase Orders',
     icon: ShoppingCart,
     children: [
-      { title: 'Local Purchase Orders', icon: ShoppingCart, href: '/app/lpos' },
-      { title: 'Suppliers', icon: Building2, href: '/app/suppliers' }
+      { title: 'Local Purchase Orders', icon: ShoppingCart, href: '/app/lpos' }
     ]
   },
   {
