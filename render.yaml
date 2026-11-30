@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: medical-frontend
-    env: node
-    plan: free
+    name: allureapp
+    runtime: static
     buildCommand: npm install && npm run build
-    startCommand: node server.js
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
         value: "20"
@@ -16,8 +16,8 @@ services:
         value: "false"
       - key: VITE_NATIVE_SCHEMA
         value: "true"
-    autoDeploy: false
-    # SPA deep links (e.g. /app/invoices) must be served by index.html on refresh.
+    # SPA deep links (/app/invoices, etc.) must be served by index.html on refresh.
     routes:
-      - path: /*
+      - type: rewrite
+        source: /*
         destination: /index.html
