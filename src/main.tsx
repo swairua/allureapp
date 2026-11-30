@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, HashRouter } from 'react-router-dom';
+import { isHashRoutingHost } from '@/utils/routerPath';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { CompanyConfigProvider } from '@/contexts/CompanyConfigContext';
@@ -38,6 +39,10 @@ const initializeAppBackground = () => {
 
 const queryClient = new QueryClient();
 
+// Static hosts (Render) cannot serve deep links like /app/invoices on refresh.
+// HashRouter keeps every URL rooted at / so refreshes always load index.html.
+const Router = isHashRoutingHost() ? HashRouter : BrowserRouter;
+
 // Render immediately
 const root = createRoot(document.getElementById("root")!);
 root.render(
@@ -45,9 +50,9 @@ root.render(
     <CompanyConfigProvider>
       <AuthErrorBoundary>
         <AuthProvider>
-          <BrowserRouter>
+          <Router>
             <App />
-          </BrowserRouter>
+          </Router>
         </AuthProvider>
       </AuthErrorBoundary>
     </CompanyConfigProvider>

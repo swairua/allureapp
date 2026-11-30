@@ -14,6 +14,7 @@ import type {
 } from './types';
 import { getAPIBaseURL } from '../../utils/environment-detection';
 import { handleAuthFailure } from '../../utils/authFailureHandler';
+import { currentRoutePath } from '../../utils/routerPath';
 import { logTokenDiagnostics } from '../../utils/tokenDiagnostics';
 import { mapReadTable, mapReadFilter, mapRow, mapWriteTable, mapWriteData, setNativeSchemaMode } from './schema-map';
 
@@ -618,7 +619,8 @@ export class ExternalAPIAdapter implements IDatabase {
 
           // Handle auth failure with user-friendly recovery
           // This will show a toast and optionally redirect to login
-          const isLoginRoute = window.location.pathname === '/' || window.location.pathname === '/login';
+          const currentPath = currentRoutePath();
+          const isLoginRoute = currentPath === '/' || currentPath === '/login';
           if (!isLoginRoute) {
             try {
               handleAuthFailure({

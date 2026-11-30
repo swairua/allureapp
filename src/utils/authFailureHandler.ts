@@ -4,6 +4,7 @@
  */
 
 import { clearAuthTokens } from './authHelpers';
+import { currentRoutePath, redirectToLogin } from './routerPath';
 import { toast } from 'sonner';
 
 export interface AuthFailureContext {
@@ -40,8 +41,9 @@ export function handleAuthFailure(context?: AuthFailureContext) {
     // Use setTimeout to allow current operation to complete and state to update
     const redirectTimer = setTimeout(() => {
       // Redirect to login page
-      if (window.location.pathname !== '/login' && window.location.pathname !== '/') {
-        window.location.href = '/login?reason=session_expired';
+      const currentPath = currentRoutePath();
+      if (currentPath !== '/login' && currentPath !== '/') {
+        redirectToLogin('session_expired');
       }
     }, 1500);
 
