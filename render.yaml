@@ -8,11 +8,16 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
+      - key: VITE_API_URL
+        value: https://allure.wayrus.co.ke
       - key: VITE_EXTERNAL_API_URL
-        value: https://diagsolutionsltd.com/api.php
+        value: https://allure.wayrus.co.ke/api.php
+      - key: VITE_USE_LOCAL_AUTH
+        value: "false"
       - key: VITE_NATIVE_SCHEMA
         value: "true"
     autoDeploy: false
+    # SPA deep links (e.g. /app/invoices) must be served by index.html on refresh.
     routes:
-      - path: /
-        destination: /
+      - path: /*
+        destination: /index.html
