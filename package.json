@@ -10,6 +10,7 @@
     "auth-server:dev": "VITE_USE_LOCAL_AUTH=true node scripts/local-auth-server.js",
     "dev-full": "concurrently \"npm run auth-server\" \"npm run dev:local\"",
     "build": "vite build",
+    "postbuild": "node scripts/copy-404.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
